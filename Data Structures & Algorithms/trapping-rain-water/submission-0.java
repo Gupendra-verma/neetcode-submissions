@@ -1,0 +1,25 @@
+class Solution {
+    public int trap(int[] height) {
+
+        int n = height.length;
+        int [] prefixMax = new int[n];
+        int [] sufixMax = new int[n];
+
+        prefixMax[0] = height[0];
+        for(int i=1; i<n; i++){
+            prefixMax[i] = Math.max(prefixMax[i-1],height[i]);
+        }
+
+        sufixMax[n-1] = height[n-1];
+        for(int j=n-2; j>=0; j--){
+            sufixMax[j] = Math.max(sufixMax[j+1],height[j]);
+        }
+
+        int total = 0;
+        for(int k=0; k<n; k++){
+            total+= Math.min(prefixMax[k],sufixMax[k]) - height[k];
+        }
+        
+        return total;
+    }
+}
